@@ -1,0 +1,128 @@
+body { 
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    height: 100vh; 
+    color: white; 
+    font-family: 'Cinzel', serif; 
+    overflow: hidden;
+    margin: 0;
+    transition: background 1.5s ease;
+    background-size: cover;
+    background-position: center;
+}
+
+body.amor-dimension {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                      url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop');
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+    opacity: 0.2;
+    z-index: -1;
+}
+
+.portal {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    border: 6px double #ffaa00;
+    box-shadow: 0 0 20px #ffaa00, 0 0 60px #ff4e00, inset 0 0 50px #ffaa00;
+    animation: girar 2s linear infinite, latido 1.5s ease-in-out infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    padding: 20px;
+    z-index: 1;
+}
+
+.portal.abierto {
+    animation: latido 2s ease-in-out infinite alternate !important; 
+    border: 8px solid #ff3366; 
+    box-shadow: 0 0 40px #ff3366, 0 0 100px #ff0000, inset 0 0 60px #ff3366;
+    transform: scale(1.1);
+}
+
+.portal::after {
+    content: "";
+    position: absolute;
+    top: -15px; left: -15px; right: -15px; bottom: -15px;
+    border-radius: 50%;
+    border: 2px dotted #ffcc00;
+    opacity: 0.5;
+    animation: girar-reversa 4s linear infinite;
+}
+
+.portal.abierto::after {
+    animation: none;
+    border-color: #ff3366;
+}
+
+@keyframes girar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes girar-reversa {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes latido {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+}
+
+.mensaje { 
+    display: none; 
+    text-align: center;
+    position: absolute;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+    to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #ff4e00;
+    color: #fff;
+}
+
+p {
+    font-size: 1.1rem;
+    color: #ffcc00;
+    text-shadow: 0 0 5px #000;
+}
+
+#btn-reiniciar {
+    position: fixed;
+    bottom: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 78, 0, 0.2);
+    border: 1px solid #ffaa00;
+    color: white;
+    font-family: 'Cinzel', serif;
+    cursor: pointer;
+    border-radius: 5px;
+    display: none; 
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+#btn-reiniciar:hover {
+    background: #ff4e00;
+    box-shadow: 0 0 15px #ff4e00;
+}
